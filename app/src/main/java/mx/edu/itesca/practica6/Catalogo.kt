@@ -18,16 +18,22 @@ import androidx.core.view.WindowInsetsCompat
 class Catalogo : AppCompatActivity() {
     var adapter: PeliculaAdapter? = null
     var seriesAdapter: PeliculaAdapter? = null
-    var peliculas = ArrayList<Pelicula>()
-    var series = ArrayList<Pelicula>()
+    companion object {
+        var peliculas = ArrayList<Pelicula>()
+        var series = ArrayList<Pelicula>()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_catalogo)
 
-        cargarPeliculas()
-        cargarSeries()
+        if(peliculas.isEmpty()){
+            cargarPeliculas()
+        }
+        if (series.isEmpty()){
+            cargarSeries()
+        }
 
         adapter = PeliculaAdapter(this,peliculas)
         seriesAdapter = PeliculaAdapter(this, series)
@@ -101,7 +107,7 @@ class PeliculaAdapter: BaseAdapter{
             intento.putExtra("imagen", pelicula.image)
             intento.putExtra("header", pelicula.header)
             intento.putExtra("sinopsis",pelicula.sinopsis)
-            intento.putExtra("numberSeats", (20-pelicula.seats.size))
+            intento.putExtra("id", pe)
             context!!.startActivity(intento)
         }
         return vista
